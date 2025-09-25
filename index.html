@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Photo Album Organizer</title>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>Photo Album Organizer</h1>
+        <button id="import-photos" class="btn-primary">Import Photos</button>
+      </header>
+
+      <main id="main-content">
+        <div id="album-list" class="album-grid">
+          <!-- Albums will be dynamically populated here -->
+        </div>
+
+        <div id="album-view" class="album-view hidden">
+          <button id="back-to-albums" class="btn-secondary">
+            ← Back to Albums
+          </button>
+          <h2 id="album-title"></h2>
+          <div id="photo-grid" class="photo-grid">
+            <!-- Photos will be dynamically populated here -->
+          </div>
+        </div>
+      </main>
+
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+      </div>
+    </div>
+
+    <input
+      type="file"
+      id="file-input"
+      multiple
+      accept="image/*"
+      style="display: none"
+    />
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
