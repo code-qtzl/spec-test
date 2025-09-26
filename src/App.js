@@ -60,14 +60,16 @@ export class App {
    * @returns {Promise<void>}
    */
   async initializeServices() {
-    const { DatabaseService } = await import('./services/DatabaseService.js');
+    const { BrowserDatabaseService } = await import(
+      './services/BrowserDatabaseService.js'
+    );
     const { PhotoMetadataService } = await import(
       './services/PhotoMetadataService.js'
     );
     const { AlbumService } = await import('./services/AlbumService.js');
 
-    // Initialize database service
-    this.services.database = new DatabaseService(':memory:'); // Use in-memory for demo
+    // Initialize browser database service
+    this.services.database = new BrowserDatabaseService('photo_organizer');
     await this.services.database.initialize();
 
     // Initialize metadata service
